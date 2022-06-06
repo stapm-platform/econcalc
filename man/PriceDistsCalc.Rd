@@ -24,13 +24,13 @@ PriceDistsCalc(
 
 \item{label2}{Character - the label used to identify the specific scenario associated with each version of the treatment arm.}
 
-\item{strat_vars}{Character vector - the variables by which to stratify the price distributions. Can be any of 
+\item{strat_vars}{Character vector - the variables by which to stratify the price distributions. Can be any of
 c("ageband", "sex", "income5cat", "drinker_cat", "smoker_cat"). Default is NULL (no stratification, population distributions).}
 
-\item{n_tob_prods}{Integer - set level of tobacco product stratification. Select 1 (default) 
+\item{n_tob_prods}{Integer - set level of tobacco product stratification. Select 1 (default)
 for all tobacco, or 2 (default) to split between factory-made and hand-rolling tobacco.}
 
-\item{n_alc_prods}{Integer - set level of alcohol product stratification. 
+\item{n_alc_prods}{Integer - set level of alcohol product stratification.
 Select 1 (default) for all alcohol, 2 for all alcohol by on/off trade, 5 for all beer, cider, wine, spirits, and rtds,
 or 10 for all products split by on/off-trade.}
 
@@ -52,8 +52,8 @@ A data table of price distributions by year, arm, product, and population subgro
 \item{smoker_cat}{smoker category identifier (if "smoker_cat" is specified in strat_vars )}
 }
 \description{
-Reads in the raw price distribution data generated in the price policy simulation to 
-produce distributions for different levels of subgroup and product stratification. All distributions 
+Reads in the raw price distribution data generated in the price policy simulation to
+produce distributions for different levels of subgroup and product stratification. All distributions
 are based on prices rounded to the nearest 1p.
 }
 \examples{
