@@ -152,12 +152,12 @@ EconCalc_sum <- function(root = NULL,
 
     ## collapse data by subgroup
 
-    data_p_c <- data_y[, list(mean_units = weighted.mean(quantity_up, w = N_pop),
-                              mean_price = weighted.mean(price,   w = N_pop * quantity_up),
-                              avt     = weighted.mean(avt,     w = N_pop * quantity_up),
-                              met     = weighted.mean(met,     w = N_pop * quantity_up),
-                              duty    = weighted.mean(duty,    w = N_pop * quantity_up),
-                              vat     = weighted.mean(vat,     w = N_pop * quantity_up),
+    data_p_c <- data_y[, list(mean_units = weighted.mean(quantity_up, w = N_pop, na.rm = TRUE),
+                              mean_price = weighted.mean(price,   w = N_pop * quantity_up, na.rm = TRUE),
+                              avt     = weighted.mean(avt,     w = N_pop * quantity_up, na.rm = TRUE),
+                              met     = weighted.mean(met,     w = N_pop * quantity_up, na.rm = TRUE),
+                              duty    = weighted.mean(duty,    w = N_pop * quantity_up, na.rm = TRUE),
+                              vat     = weighted.mean(vat,     w = N_pop * quantity_up, na.rm = TRUE),
                               n_consumers = sum(n_consumers*pop_prop),
                               n_people = sum(N_pop*pop_prop) ), by = by_vars]
 
