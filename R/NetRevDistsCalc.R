@@ -1,6 +1,6 @@
-#' Construct price distributions
+#' Construct net revenue distributions
 #'
-#' Reads in the raw price distribution data generated in the price policy simulation to
+#' Reads in the raw net revenue (retail price minus tax) distribution data generated in the price policy simulation to
 #' produce distributions for different levels of subgroup and product stratification. All distributions
 #' are based on prices rounded to the nearest 1p.
 #'

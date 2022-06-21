@@ -3,7 +3,7 @@
 \docType{data}
 \name{hmrc_duty_receipts}
 \alias{hmrc_duty_receipts}
-\title{HMRC Duty Receipts}
+\title{HMRC duty receipts for tobacco and alcohol}
 \format{
 A data table.
 \describe{

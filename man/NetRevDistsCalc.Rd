@@ -2,7 +2,7 @@
 % Please edit documentation in R/NetRevDistsCalc.R
 \name{NetRevDistsCalc}
 \alias{NetRevDistsCalc}
-\title{Construct price distributions}
+\title{Construct net revenue distributions}
 \usage{
 NetRevDistsCalc(
   root = NULL,
@@ -52,7 +52,7 @@ A data table of price distributions by year, arm, product, and population subgro
 \item{smoker_cat}{smoker category identifier (if "smoker_cat" is specified in strat_vars )}
 }
 \description{
-Reads in the raw price distribution data generated in the price policy simulation to
+Reads in the raw net revenue (retail price minus tax) distribution data generated in the price policy simulation to
 produce distributions for different levels of subgroup and product stratification. All distributions
 are based on prices rounded to the nearest 1p.
 }
