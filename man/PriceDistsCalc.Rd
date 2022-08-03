@@ -12,7 +12,8 @@ PriceDistsCalc(
   strat_vars = NULL,
   n_tob_prods = 1,
   n_alc_prods = 1,
-  control_only = FALSE
+  control_only = FALSE,
+  smooth = TRUE
 )
 }
 \arguments{
@@ -34,7 +35,9 @@ for all tobacco, or 2 (default) to split between factory-made and hand-rolling t
 Select 1 (default) for all alcohol, 2 for all alcohol by on/off trade, 5 for all beer, cider, wine, spirits, and rtds,
 or 10 for all products split by on/off-trade.}
 
-\item{control_only}{Character - calculate control arm price distributions only. Default = FALSE}
+\item{control_only}{Logical - calculate control arm price distributions only. Default = FALSE}
+
+\item{smooth}{Logical - smooth distributions by collapsing to 1p price bands. Default = TRUE}
 }
 \value{
 A data table of price distributions by year, arm, product, and population subgroup:

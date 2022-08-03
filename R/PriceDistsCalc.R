@@ -15,7 +15,8 @@
 #' @param n_alc_prods Integer - set level of alcohol product stratification.
 #' Select 1 (default) for all alcohol, 2 for all alcohol by on/off trade, 5 for all beer, cider, wine, spirits, and rtds,
 #' or 10 for all products split by on/off-trade.
-#' @param control_only Character - calculate control arm price distributions only. Default = FALSE
+#' @param control_only Logical - calculate control arm price distributions only. Default = FALSE
+#' @param smooth Logical - smooth distributions by collapsing to 1p price bands. Default = TRUE
 #'
 #' @importFrom data.table :=
 #'
@@ -60,7 +61,8 @@ PriceDistsCalc <- function(root = NULL,
                            strat_vars = NULL,
                            n_tob_prods = 1,
                            n_alc_prods = 1,
-                           control_only = FALSE) {
+                           control_only = FALSE,
+                           smooth = TRUE) {
 
   cat(crayon::magenta("\tGenerating Price Distributions\n"))
 
@@ -257,14 +259,21 @@ PriceDistsCalc <- function(root = NULL,
 
     new_price_dist[, prob := tot_units/sum(tot_units), by = by_vars]
 
-    ### round each price to the nearest p and collapse, to
-    ### create a uniform set of 1p price bands
+    ### smooth by rounding each price to the nearest p and collapse
+
+    if (smooth == TRUE) {
 
     new_price_dist[, new_price := round(price)]
 
     by = union(by_vars, "new_price")
 
     new_price_dist2 <- new_price_dist[, .(prob = sum(prob)), by = by]
+
+    } else if (smooth == FALSE) {
+
+    new_price_dist2 <- copy(new_price_dist)
+
+    }
 
     setnames(new_price_dist2, "new_price", "price")
 

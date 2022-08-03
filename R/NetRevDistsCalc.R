@@ -15,18 +15,19 @@
 #' @param n_alc_prods Integer - set level of alcohol product stratification.
 #' Select 1 (default) for all alcohol, 2 for all alcohol by on/off trade, 5 for all beer, cider, wine, spirits, and rtds,
 #' or 10 for all products split by on/off-trade.
-#' @param control_only Character - calculate control arm price distributions only. Default = FALSE
+#' @param control_only Logical - calculate control arm price distributions only. Default = FALSE
+#' @param smooth Logical - smooth distributions by collapsing to 1p price bands. Default = TRUE
 #'
 #' @importFrom data.table :=
 #'
 #' @return
 #'
-#' A data table of price distributions by year, arm, product, and population subgroup:
+#' A data table of net revenue distributions by year, arm, product, and population subgroup:
 #'
 #' \item{product}{product identifier.}
 #' \item{arm}{"treatment" or "control".}
 #' \item{year}{simulation year.}
-#' \item{price}{price per unit of alcohol/stick (0.5g of hand-rolled tobacco = 1 stick)}
+#' \item{netrev}{net revenue per unit of alcohol/stick (0.5g of hand-rolled tobacco = 1 stick)}
 #' \item{prob}{proportion of total consumption consumed at the respective price within arm, product, year and subgroup}
 #' \item{cu_prob}{cumulative distribution - proportion of total consumption consumed at or below the respective price within arm, product, year and subgroup}
 #' \item{ageband}{age band identifier (if "ageband" is specified in strat_vars )}
@@ -52,7 +53,8 @@ NetRevDistsCalc <- function(root = NULL,
                             strat_vars = NULL,
                             n_tob_prods = 1,
                             n_alc_prods = 1,
-                            control_only = FALSE) {
+                            control_only = FALSE,
+                            smooth = TRUE) {
 
   cat(crayon::magenta("\tGenerating Net Revenue Distributions\n"))
 
@@ -251,14 +253,21 @@ NetRevDistsCalc <- function(root = NULL,
 
     new_price_dist[, prob := tot_units/sum(tot_units), by = by_vars]
 
-    ### round each price to the nearest p and collapse, to
-    ### create a uniform set of 1p price bands
+    ### smooth by rounding each price to the nearest p and collapse
+
+    if (smooth == TRUE) {
 
     new_price_dist[, new_price := round(netrev,2)]
 
     by = union(by_vars, "new_price")
 
     new_price_dist2 <- new_price_dist[, .(prob = sum(prob)), by = by]
+
+    } else if (smooth == FALSE) {
+
+    new_price_dist2 <- copy(new_price_dist)
+
+    }
 
     setnames(new_price_dist2, "new_price", "netrev")
 
