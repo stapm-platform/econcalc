@@ -267,7 +267,7 @@ NetRevDistsCalc <- function(root = NULL,
 
     } else if (smooth == FALSE) {
 
-      ## if false, still smooth but to 2 decimal places (otherwise N is huge)
+    ## if false, still smooth but to 2 decimal places (otherwise N is huge)
 
     new_price_dist[, new_price := round(netrev,2)]
 
