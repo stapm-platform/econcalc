@@ -269,13 +269,13 @@ PriceDistsCalc <- function(root = NULL,
 
     new_price_dist2 <- new_price_dist[, .(prob = sum(prob)), by = by]
 
+    setnames(new_price_dist2, "new_price", "price")
+
     } else if (smooth == FALSE) {
 
     new_price_dist2 <- copy(new_price_dist)
 
     }
-
-    setnames(new_price_dist2, "new_price", "price")
 
     ### construct empirical cumulative density function
 

@@ -257,19 +257,27 @@ NetRevDistsCalc <- function(root = NULL,
 
     if (smooth == TRUE) {
 
+    new_price_dist[, new_price := round(netrev)]
+
+    by = union(by_vars, "new_price")
+
+    new_price_dist2 <- new_price_dist[, .(prob = sum(prob)), by = by]
+
+    setnames(new_price_dist2, "new_price", "netrev")
+
+    } else if (smooth == FALSE) {
+
+      ## if false, still smooth but to 2 decimal places (otherwise N is huge)
+
     new_price_dist[, new_price := round(netrev,2)]
 
     by = union(by_vars, "new_price")
 
     new_price_dist2 <- new_price_dist[, .(prob = sum(prob)), by = by]
 
-    } else if (smooth == FALSE) {
-
-    new_price_dist2 <- copy(new_price_dist)
+    setnames(new_price_dist2, "new_price", "netrev")
 
     }
-
-    setnames(new_price_dist2, "new_price", "netrev")
 
     ### construct empirical cumulative density function
 
