@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/index.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/EconCalc.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/EconCalc_combine.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/EconCalc_read.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/EconCalc_sum.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/hmrc_duty_receipts.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/NetRevDistsCalc.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/PriceDistsCalc.html</loc>
+  </url>
+</urlset>

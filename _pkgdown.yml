@@ -1,0 +1,49 @@
+destination: public
+home:
+  title: Calculate economic outcomes
+  links:
+  - text: STAPM webpage
+    href: https://stapm.gitlab.io/
+url: https://stapm.gitlab.io/r-packages/econcalc
+template:
+  params:
+    bootswatch: flatly
+authors:
+  Damon Morris:
+    href: https://www.sheffield.ac.uk/scharr/people/staff/damon-morris
+
+navbar:
+  structure:
+    left:  [home, intro, reference, articles]
+    right: [gitlab, software]
+  components:
+    home: ~
+    reference:
+     text: Functions
+     href: reference/index.html
+    gitlab:
+      icon: fab fa-gitlab fa-lg
+      href: https://gitlab.com/stapm/r-packages/econcalc
+    software:
+      icon: fa-code
+      href: https://stapm.gitlab.io/software.html
+
+
+
+reference:
+- title: Spending, Revenues, and Mean Prices
+  contents:
+  - EconCalc
+  - EconCalc_read
+  - EconCalc_sum
+  - EconCalc_combine
+
+- title: Post-simulation Distributions
+  contents:
+  - NetRevDistsCalc
+  - PriceDistsCalc
+
+- title: Package datasets
+  contents:
+  - hmrc_duty_receipts
+
