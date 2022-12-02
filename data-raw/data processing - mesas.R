@@ -24,10 +24,6 @@ labels = c("England & Wales", "Scotland")
 
 for (s in 1:length(sheets)){
 
-  ### load in the data and clean
-
-  data <- read_excel(temp, range="A9:B2000", col_names = FALSE) %>% setDT()
-
   ############################
   ### PRICE PER UNIT DATA ####
 
@@ -137,6 +133,34 @@ for (s in 1:length(sheets)){
 
 mesas <- price_and_consumption[, .(price_per_unit = weighted.mean(price_per_unit, na.rm = TRUE),
                                    units_per_adult = sum(units)),
-                                               by = c("product","year")]
+                                               by = c("country","year","product")]
+
+
+#########################################
+#### Read in population figures #########
+
+
+pop_data <- read_excel(temp, range="B4:D28", sheet = "Population data", col_names = TRUE) %>% setDT()
+setnames(pop_data, "...1", "year")
+
+pop_data <- melt(pop_data, id.vars = "year", variable.name = "country", value.name = "population")
+pop_data <- pop_data[year >= 2000,]
+
+### proportion of drinkers
+
+prop_data <- read_excel(temp, range="C32:D54", sheet = "Population data", col_names = TRUE) %>% setDT()
+prop_data[, year := 1:dim(prop_data)[1] + 1999]
+
+
+prop_data <- melt(prop_data, id.vars = "year", variable.name = "country", value.name = "prop_drinkers")
+
+###
+
+data <- merge(pop_data, prop_data, by = c("year","country"), sort = F)
+data[, prop_drinkers := prop_drinkers/100]
+
+mesas <- merge(mesas, data, by = c("year","country"), sort = F)
+
+mesas[, units := units_per_adult * population]
 
 usethis::use_data(mesas, overwrite = TRUE)

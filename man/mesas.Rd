@@ -5,7 +5,7 @@
 \alias{mesas}
 \title{MESAS Price and Consumption Data}
 \format{
-An object of class \code{data.table} (inherits from \code{data.frame}) with 220 rows and 4 columns.
+An object of class \code{data.table} (inherits from \code{data.frame}) with 440 rows and 8 columns.
 }
 \source{
 \href{https://www.publichealthscotland.scot/media/13691/mesas-monitoring-report-2022-alcohol-sales.xlsx}{MESAS monitoring report 2022 - alcohol sales}
