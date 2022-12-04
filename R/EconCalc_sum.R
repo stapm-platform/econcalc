@@ -10,17 +10,16 @@
 #'
 #' @template read-sim
 #' @param simdata List of data tables containing (1) price and consumption data and (2) tax time series.
-#' Output of [stapmr::EconCalc_read()].
+#' Output of [econcalc::EconCalc_read()].
 #' @param pop_prop Scaling factor to scale back up to actual population size
 #' @param strat_vars Character vector - the variables by which to stratify the summary statistics.
-#' @param upshift Numeric. Select a vector of upshift factors to upshift consumption to reflect
-#' under-reporting in the survey data. When set to 0 there is no upshift and all elements in the
-#' vector are set equal to 1. Set equal to 5 (default) to upshift expenditure and duties such that expenditures by 10 alcohol product
-#' will match expenditures for England in MESAS (Nielsen/CGA) data AND duties match HMRC duty receipts, both for 2017.
+#' @param upshift Numeric vector. Vector of upshift factors to consumption for beer, cider, wine, and spirits, used to
+#' account for under-reporting of consumption in survey data to calibrate total modelled duty receipts consistent with
+#' HMRC receipts. Set equal to c(1,1,1,1) for no upshifting. Vectors calculated by the `CalcDutyUpshift` function.
 #'
 #' @importFrom data.table := fifelse copy .N rbindlist
 #'
-#' @seealso [stapmr::EconCalc()]
+#' @seealso [econcalc::EconCalc()]
 #'
 #' @return
 #' @export
@@ -38,7 +37,7 @@ EconCalc_sum <- function(root = NULL,
                           simdata,
                           pop_prop,
                           strat_vars = NULL,
-                          upshift = 5) {
+                          upshift = c(1.028, 0.806, 1.191, 1.140)) {
 
   cat(crayon::magenta("\tApplying upshift and calculating economic outcomes\n"))
 
@@ -56,58 +55,19 @@ EconCalc_sum <- function(root = NULL,
 
   }
 
-  ##############################################################################
-  # upshift consumption here by the upshift factors calculated from modelled
-  # vs reported duties by HMRC. Use the calculated factors for 2019
+  ########################################################
+  ## Construct the vector of consumption upshift factors
 
-  # select upshift vector
-  if (!(upshift %in% 1:5)) {
-    upshift_vec <- rep(1,12)
-    upshift_vec_duty <- rep(1,12)
+  upshift_vec <- c(upshift[1], upshift[2], upshift[3], upshift[4], upshift[4],
+                   upshift[1], upshift[2], upshift[3], upshift[4], upshift[4],
+                   1, 1)
 
-  }
-  if (upshift == 1) {
-    upshift_vec <- c(1.879, 1.183, 1.549, 2.758, 2.758,
-                     1.879, 1.183, 1.549, 2.758, 2.758,
-                     1.139, 0.699)
-    upshift_vec_duty <- rep(1,12)
-
-  }
-  if (upshift == 2) {
-    upshift_vec <- c(1.888, 1.207, 1.601, 2.510, 2.510,
-                     1.888, 1.207, 1.601, 2.510, 2.510,
-                     1.139, 0.699)
-    upshift_vec_duty <- rep(1,12)
-
-  }
-  if (upshift == 3) {
-    upshift_vec <- c(1.764, 1.259, 1.505, 3.107, 3.107,
-                     1.764, 1.259, 1.505, 3.107, 3.107,
-                     1.369, 0.732)
-    upshift_vec_duty <- rep(1,12)
-
-  }
-  if (upshift == 4) {
-    upshift_vec <- c(1.425, 1.295, 1.319, 3.159, 2.514,
-                     2.185, 2.626, 1.029, 1.808, 1.960,
-                     1, 1)
-    upshift_vec_duty <- rep(1,12)
-
-  }
-  if (upshift == 5) {
-    upshift_vec <- c(1.425, 1.295, 1.319, 3.159, 2.514,
-                     2.185, 2.626, 1.029, 1.808, 1.96,
-                     1, 1)
-    upshift_vec_duty <- c(1.028, 0.806, 1.191, 1.140, 1.140,
-                          1.028, 0.806, 1.191, 1.140, 1.140,
-                          1, 1)
-  }
 
   product <- c("off_beer","off_cider","off_wine","off_spirits","off_rtds",
                "on_beer","on_cider","on_wine","on_spirits","on_rtds",
                "FM_cigs","RYO_tob")
 
-  upshifts <- data.table(product, upshift_vec, upshift_vec_duty)
+  upshifts <- data.table(product, upshift_vec)
 
   #######################################################################
   ### Apply Upshift (1) - this upshift is designed to align total excise
@@ -122,13 +82,22 @@ EconCalc_sum <- function(root = NULL,
 
   # Create vector of stratification variables
 
-  if(is.null(strat_vars)) {
+  if (is.null(strat_vars)) {
 
+    if (two_arms == TRUE){
     by_vars = c("arm", "year","product")
+    } else {
+    by_vars = c("year","product")
+    }
+
 
   } else {
 
+    if (two_arms == TRUE){
     by_vars = union(c("arm","year","product"), strat_vars)
+    } else {
+    by_vars = union(c("year","product"), strat_vars)
+    }
 
   }
 
@@ -224,18 +193,18 @@ EconCalc_sum <- function(root = NULL,
     #############################################################################
     #### Apply Upshift (2) - adjust the total duties for alcohol so consistent with MESAS
 
-    econ_data <- merge(econ_data, upshifts, by = "product")
+    ###econ_data <- merge(econ_data, upshifts, by = "product")
 
     # calculate amount duty has to change
-    econ_data[, ch_duty := tot_duty_annual * (upshift_vec_duty - 1)]
+    ###econ_data[, ch_duty := tot_duty_annual * (upshift_vec_duty - 1)]
 
     # add the change duty to tot_duty_annual and tot_tr_annual, subtract from tot_nr_annual
 
-    econ_data[, tot_duty_annual := tot_duty_annual + ch_duty]
-    econ_data[, tot_tr_annual := tot_tr_annual + ch_duty]
-    econ_data[, tot_nr_annual := tot_nr_annual - ch_duty]
+    ###econ_data[, tot_duty_annual := tot_duty_annual + ch_duty]
+    ###econ_data[, tot_tr_annual := tot_tr_annual + ch_duty]
+    ###econ_data[, tot_nr_annual := tot_nr_annual - ch_duty]
 
-    econ_data[, c("ch_duty","upshift_vec","upshift_vec_duty") := NULL]
+    ###econ_data[, c("ch_duty","upshift_vec","upshift_vec_duty") := NULL]
 
     if(yi == min(years)) {
 

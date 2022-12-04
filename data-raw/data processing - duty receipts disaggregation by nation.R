@@ -44,11 +44,11 @@ props[, year := NULL]
 props <- melt(props, id.vars = "country", variable.name = "product", value.name = "prop")
 props <- dcast(props, product ~ country)
 
-props[product == "Tobacco duties", product := "tob_all"]
-props[product == "Spirits duties", product := "spirits"]
-props[product == "Beer duties", product := "beer"]
-props[product == "Wines duties", product := "wine"]
-props[product == "Cider duties", product := "cider"]
+props[product == "Tobacco duties", prod := "tob_all"]
+props[product == "Spirits duties", prod := "spirits"]
+props[product == "Beer duties", prod := "beer"]
+props[product == "Wines duties", prod := "wine"]
+props[product == "Cider duties", prod := "cider"]
 
 
 

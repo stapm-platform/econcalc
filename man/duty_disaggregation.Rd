@@ -5,7 +5,7 @@
 \alias{duty_disaggregation}
 \title{Disaggregation of duty by nation}
 \format{
-An object of class \code{data.table} (inherits from \code{data.frame}) with 5 rows and 5 columns.
+An object of class \code{data.table} (inherits from \code{data.frame}) with 5 rows and 6 columns.
 }
 \source{
 \href{https://www.gov.uk/government/statistics/disaggregation-of-hmrc-tax-receipts}{Disaggregation of HMRC tax receipts}

@@ -34,8 +34,8 @@ setnames(wine, names(wine), c("year","total_duty"))
 wine[, prod := "wine"]
 
 
+hmrc_duty_receipts <- rbindlist(list(beer, cider, wine, spirits))
+hmrc_duty_receipts[, total_duty := total_duty*1000000]
 
-
-
-
+usethis::use_data(hmrc_duty_receipts, overwrite = TRUE)
 

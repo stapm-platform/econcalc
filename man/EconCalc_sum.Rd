@@ -13,7 +13,7 @@ EconCalc_sum(
   simdata,
   pop_prop,
   strat_vars = NULL,
-  upshift = 5
+  upshift = c(1.028, 0.806, 1.191, 1.14)
 )
 }
 \arguments{
@@ -34,10 +34,9 @@ Output of [stapmr::EconCalc_read()].}
 
 \item{strat_vars}{Character vector - the variables by which to stratify the summary statistics.}
 
-\item{upshift}{Numeric. Select a vector of upshift factors to upshift consumption to reflect
-under-reporting in the survey data. When set to 0 there is no upshift and all elements in the
-vector are set equal to 1. Set equal to 5 (default) to upshift expenditure and duties such that expenditures by 10 alcohol product
-will match expenditures for England in MESAS (Nielsen/CGA) data AND duties match HMRC duty receipts, both for 2017.}
+\item{upshift}{Numeric vector. Vector of upshift factors to consumption for beer, cider, wine, and spirits, used to
+account for under-reporting of consumption in survey data to calibrate total modelled duty receipts consistent with
+HMRC receipts. Set equal to c(1,1,1,1) for no upshifting. Vectors calculated by the `CalcDutyUpshift` function.}
 }
 \value{
 

@@ -21,15 +21,8 @@
 #'   \item{year}{}
 #'   \item{total_duty}{Total duty receipts for the UK (£million)}
 #'   \item{prod}{Product identifier.}
-#'   \item{eng_prop}{Proportion of total UK duty receipts from England.}
-#'   \item{scot_prop}{Proportion of total UK duty receipts from Scotland.}
-#'   \item{wales_prop}{Proportion of total UK duty receipts from Wales.}
-#'   \item{ni_prop}{Proportion of total UK duty receipts from Northern Ireland.}
 #' }
-#' @source
-#' \itemize{
-#' \item Kantar Alcovision, 2017-2019
-#' }
+#' @source \href{https://www.gov.uk/government/statistics/alcohol-bulletin}{Alcohol Bulletin}
 #'
 #'
 "hmrc_duty_receipts"

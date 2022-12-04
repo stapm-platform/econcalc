@@ -147,10 +147,20 @@ EconCalc_read <- function(root = NULL,
 
   quantity_data[ , ageband := c("18-24", "25-34", "35-49", "50+")[findInterval(age, c(-1, 25, 35, 50))]]
 
+  if (two_arms == TRUE){
+
   merge_p_c <- merge(quantity_data, price_data,
                      by = c("arm", "year", "product",
                             "ageband", "sex", "imd_quintile", "drinker_cat", "smoker_cat", "alcsmk_cat"),
                      all.x = T, all.y = F)
+  } else {
+
+    merge_p_c <- merge(quantity_data, price_data,
+                       by = c("year", "product",
+                              "ageband", "sex", "imd_quintile", "drinker_cat", "smoker_cat", "alcsmk_cat"),
+                       all.x = T, all.y = F)
+  }
+
 
   rm(quantity_data, price_data)
 
