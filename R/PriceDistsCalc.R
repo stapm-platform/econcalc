@@ -69,6 +69,7 @@ PriceDistsCalc <- function(root = NULL,
   testthat::expect_true(n_tob_prods %in% c(1, 2), info = "argument n_tob_prods must equal 1 or 2")
   testthat::expect_true(n_alc_prods %in% c(1, 2, 5, 10), info = "argument n_alc_prods must equal 1, 2, 5, or 10")
 
+  #####################################################################################################
   #### read in simdata and get the population counts for each of the price distribution subgroups
 
   data_control <- fread(paste0(root, "control_", label, iter, ".txt"), showProgress = FALSE)
@@ -87,9 +88,12 @@ PriceDistsCalc <- function(root = NULL,
 
   }
 
+  data <- data[, c("arm","year","ageband","sex","income5cat","drinker_cat","smoker_cat","imd_quintile",
+                   "units_off_beer","units_off_cider","units_off_wine","units_off_spirits","units_off_rtds",
+                   "units_on_beer","units_on_cider","units_on_wine","units_on_spirits","units_on_rtds",
+                   "units_FM_cigs","units_RYO_tob")]
+
   #### Sum total consumption of each product within subgroup, year, and arm
-  #### These subgroups MUST BE FIXED - they need to match onto the subgroups within the
-  #### price distribution data
 
   data <- data[, .(units_off_beer    = sum(units_off_beer),
                    units_off_cider   = sum(units_off_cider),
@@ -103,7 +107,7 @@ PriceDistsCalc <- function(root = NULL,
                    units_on_rtds     = sum(units_on_rtds),
                    units_FM_cigs     = sum(units_FM_cigs),
                    units_RYO_tob     = sum(units_RYO_tob),
-                   N = .N), by = c("ageband","sex","drinker_cat","smoker_cat","income5cat","year","arm")]
+                   N = .N), by = c("ageband","sex","drinker_cat","smoker_cat","income5cat","imd_quintile","year","arm")]
 
   #### read in price distribution data
 
@@ -170,7 +174,7 @@ PriceDistsCalc <- function(root = NULL,
     ### Reshape the consumption data to long form by product ###
 
     data_y_long <- melt(data_y,
-                        id.vars = c("arm","year","ageband","sex","income5cat","drinker_cat","smoker_cat"),
+                        id.vars = c("arm","year","ageband","sex","income5cat","imd_quintile","drinker_cat","smoker_cat"),
                         measure.vars = c("units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
                                          "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits","units_on_rtds",
                                          "units_FM_cigs", "units_RYO_tob"),
@@ -197,7 +201,7 @@ PriceDistsCalc <- function(root = NULL,
     merge_p_c <- merge(data_y_long,
                        price_dists_y_long,
                        by = c("product","arm","year","ageband","sex","income5cat","drinker_cat","smoker_cat"),
-                       all.x = T, all.y = F, sort = F)
+                       all.x = T, all.y = F, sort = F, allow.cartesian = TRUE)
 
     ## generate units generated at each price point of the distribution as
     ## units * prob (proportion of consumption at that price point)
