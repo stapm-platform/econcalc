@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/404.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/authors.html</loc>
+  </url>
+  <url>
     <loc>https://stapm.gitlab.io/r-packages/econcalc/index.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/LICENSE-text.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/CalcDutyUpshift.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/duty_disaggregation.html</loc>
   </url>
   <url>
     <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/EconCalc.html</loc>
@@ -17,6 +32,12 @@
   </url>
   <url>
     <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/hmrc_duty_receipts.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/index.html</loc>
+  </url>
+  <url>
+    <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/mesas.html</loc>
   </url>
   <url>
     <loc>https://stapm.gitlab.io/r-packages/econcalc/reference/NetRevDistsCalc.html</loc>

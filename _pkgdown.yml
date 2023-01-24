@@ -31,14 +31,18 @@ navbar:
 
 
 reference:
-- title: Spending, Revenues, and Mean Prices
+- title: Generate spending, revenues, and mean price outcomes
   contents:
   - EconCalc
   - EconCalc_read
   - EconCalc_sum
   - EconCalc_combine
 
-- title: Post-simulation Distributions
+- title: Supplementary calculations
+  contents:
+  - CalcDutyUpshift
+
+- title: Post-simulation distributions
   contents:
   - NetRevDistsCalc
   - PriceDistsCalc
@@ -46,4 +50,6 @@ reference:
 - title: Package datasets
   contents:
   - hmrc_duty_receipts
+  - duty_disaggregation
+  - mesas
 
