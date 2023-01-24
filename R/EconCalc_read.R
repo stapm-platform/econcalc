@@ -6,13 +6,13 @@
 #'
 #'
 #' @template read-sim
+#' @param data data table. Simulation data from the model outputs read in using stapmr::ReadSim. If NULL (default) the
+#' function calls stapmr::ReadSim.
 #'
 #' @importFrom data.table :=
 #'
-#' @return
 #'
-#' \item{data_p_c}{price and consumption data}
-#' \item{data_tax}{tax time series}
+#'
 #'
 #' @seealso [EconCalc()], [EconCalc_sum()], [EconCalc_combine()]
 #' @export
@@ -23,10 +23,11 @@
 #'
 #' }
 EconCalc_read <- function(root = NULL,
-                           iter = NULL,
-                           label = NULL,
-                           label2 = NULL,
-                           two_arms = TRUE) {
+                          iter = NULL,
+                          label = NULL,
+                          label2 = NULL,
+                          two_arms = TRUE,
+                          data = NULL) {
 
   cat(crayon::magenta("\tEconCalc_read2: Reading price, revenue, and consumption data\n"))
 
@@ -35,7 +36,10 @@ EconCalc_read <- function(root = NULL,
 
   cat("\t\tReading consumption data\n")
 
+  ### read in sim data from the model outputs if no input data for consumption
+  ### is provided
 
+  if (is.null(data)){
   # Consumption data
   data <- stapmr::ReadSim(root = root,
                           iter = iter,
@@ -47,6 +51,14 @@ EconCalc_read <- function(root = NULL,
                                         "units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
                                         "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits", "units_on_rtds",
                                         "units_FM_cigs", "units_RYO_tob"))
+  } else {
+
+  data <- data[,c("ran_id", "year", "age", "ageband", "sex", "income5cat", "imd_quintile",
+                  "smoker_cat", "drinker_cat",
+                  "units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
+                  "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits", "units_on_rtds",
+                  "units_FM_cigs", "units_RYO_tob")]
+  }
 
   # convert tobacco units from daily to weekly
   data[, units_FM_cigs := units_FM_cigs * 7]

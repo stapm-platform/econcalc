@@ -21,7 +21,6 @@
 #'
 #' @seealso [econcalc::EconCalc()]
 #'
-#' @return
 #' @export
 #'
 #' @examples

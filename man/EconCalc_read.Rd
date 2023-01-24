@@ -9,7 +9,8 @@ EconCalc_read(
   iter = NULL,
   label = NULL,
   label2 = NULL,
-  two_arms = TRUE
+  two_arms = TRUE,
+  data = NULL
 )
 }
 \arguments{
@@ -22,10 +23,9 @@ EconCalc_read(
 \item{label2}{Character - the label used to identify the specific scenario associated with each version of the treatment arm.}
 
 \item{two_arms}{Logical - is there a control and treatment arm. Defaults to TRUE.}
-}
-\value{
-\item{data_p_c}{price and consumption data}
-\item{data_tax}{tax time series}
+
+\item{data}{data table. Simulation data from the model outputs read in using stapmr::ReadSim. If NULL (default) the
+function calls stapmr::ReadSim.}
 }
 \description{
 Reads in and cleans the consumption, price, and tax data produced from the

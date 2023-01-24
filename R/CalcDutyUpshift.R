@@ -12,7 +12,6 @@
 #'
 #' @importFrom data.table :=
 #'
-#' @return
 #'
 #' @export
 #'
@@ -23,7 +22,6 @@
 #'
 #'
 #' }
-#'
 CalcDutyUpshift <- function(econ_calc_read_data,
                             ref_year,
                             pop_prop,

@@ -28,7 +28,7 @@ EconCalc_sum(
 \item{two_arms}{Logical - is there a control and treatment arm. Defaults to TRUE.}
 
 \item{simdata}{List of data tables containing (1) price and consumption data and (2) tax time series.
-Output of [stapmr::EconCalc_read()].}
+Output of [econcalc::EconCalc_read()].}
 
 \item{pop_prop}{Scaling factor to scale back up to actual population size}
 
@@ -37,9 +37,6 @@ Output of [stapmr::EconCalc_read()].}
 \item{upshift}{Numeric vector. Vector of upshift factors to consumption for beer, cider, wine, and spirits, used to
 account for under-reporting of consumption in survey data to calibrate total modelled duty receipts consistent with
 HMRC receipts. Set equal to c(1,1,1,1) for no upshifting. Vectors calculated by the `CalcDutyUpshift` function.}
-}
-\value{
-
 }
 \description{
 Uses the output of [stapmr::EconCalc_read()] to construct individual expenditures, break down expenditure
@@ -56,5 +53,5 @@ See https://www.gov.uk/government/publications/excise-notice-476-tobacco-product
 }
 }
 \seealso{
-[stapmr::EconCalc()]
+[econcalc::EconCalc()]
 }

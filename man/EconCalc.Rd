@@ -69,9 +69,6 @@ economic outcome variables returned by the functions are:
 Wrapper function for calculating economic outcomes. Translates the simulated trends in behaviour to outcomes for
 consumption, prices, expenditures, and revenues.
 }
-\examples{
-
-}
 \seealso{
 [EconCalc_read()] Sub-function 1 which reads in the simulation output needed to calculate economic outcomes.
 

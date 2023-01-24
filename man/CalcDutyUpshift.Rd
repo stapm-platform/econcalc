@@ -15,9 +15,6 @@ CalcDutyUpshift(econ_calc_read_data, ref_year, pop_prop, country = "England")
 
 \item{country}{Character. One of "England" or "Scotland"}
 }
-\value{
-
-}
 \description{
 Calculates upshift factors to apply to consumption of alcohol to adjust estimates of aggregate
 duty receipts for under-reporting of consumption in the survey data. Factors are calculated by comparing
@@ -31,5 +28,4 @@ by HMRC for a reference year.
 
 
 }
-
 }

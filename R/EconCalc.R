@@ -52,7 +52,6 @@
 #'
 #' @export
 #'
-#' @examples
 #'
 EconCalc <- function(
   root = NULL,
