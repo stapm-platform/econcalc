@@ -64,11 +64,12 @@ consumption, prices, expenditures, and revenues.</p>
 <span>  label <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  label2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  two_arms <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">pop_prop</span>,</span>
 <span>  n_tob_prods <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  n_alc_prods <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  strat_vars <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  upshift <span class="op">=</span> <span class="fl">5</span></span>
+<span>  upshift <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.028</span>, <span class="fl">0.806</span>, <span class="fl">1.191</span>, <span class="fl">1.14</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -94,6 +95,11 @@ consumption, prices, expenditures, and revenues.</p>
 <dd><p>Logical - is there a control and treatment arm. Defaults to TRUE.</p></dd>
 
 
+<dt>data</dt>
+<dd><p>data table. Simulation data from the model outputs read in using stapmr::ReadSim. If NULL (default) the
+function calls stapmr::ReadSim.</p></dd>
+
+
 <dt>pop_prop</dt>
 <dd><p>Scaling factor to scale back up to actual population size</p></dd>
 
@@ -114,10 +120,9 @@ or 10 for all products split by on/off-trade.</p></dd>
 
 
 <dt>upshift</dt>
-<dd><p>Numeric. Select a vector of upshift factors to upshift consumption to reflect
-under-reporting in the survey data. When set to 0  there is no upshift and all elements in the
-vector are set equal to 1. Set equal to 5 (default) to upshift expenditure and duties such that expenditures by 10 alcohol product
-will match expenditures for England in MESAS (Nielsen/CGA) data AND duties match HMRC duty receipts, both for 2017.</p></dd>
+<dd><p>Numeric vector. Vector of upshift factors to consumption for beer, cider, wine, and spirits, used to
+account for under-reporting of consumption in survey data to calibrate total modelled duty receipts consistent with
+HMRC receipts. Set equal to c(1,1,1,1) for no upshifting. Vectors calculated by the `CalcDutyUpshift` function.</p></dd>
 
 </dl></div>
     <div id="value">

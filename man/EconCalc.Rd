@@ -10,11 +10,12 @@ EconCalc(
   label = NULL,
   label2 = NULL,
   two_arms = TRUE,
+  data = NULL,
   pop_prop,
   n_tob_prods = 1,
   n_alc_prods = 1,
   strat_vars = NULL,
-  upshift = 5
+  upshift = c(1.028, 0.806, 1.191, 1.14)
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ EconCalc(
 
 \item{two_arms}{Logical - is there a control and treatment arm. Defaults to TRUE.}
 
+\item{data}{data table. Simulation data from the model outputs read in using stapmr::ReadSim. If NULL (default) the
+function calls stapmr::ReadSim.}
+
 \item{pop_prop}{Scaling factor to scale back up to actual population size}
 
 \item{n_tob_prods}{Integer - set level of tobacco product stratification.
@@ -39,10 +43,9 @@ or 10 for all products split by on/off-trade.}
 
 \item{strat_vars}{Character vector - the variables by which to stratify the summary statistics.}
 
-\item{upshift}{Numeric. Select a vector of upshift factors to upshift consumption to reflect
-under-reporting in the survey data. When set to 0  there is no upshift and all elements in the
-vector are set equal to 1. Set equal to 5 (default) to upshift expenditure and duties such that expenditures by 10 alcohol product
-will match expenditures for England in MESAS (Nielsen/CGA) data AND duties match HMRC duty receipts, both for 2017.}
+\item{upshift}{Numeric vector. Vector of upshift factors to consumption for beer, cider, wine, and spirits, used to
+account for under-reporting of consumption in survey data to calibrate total modelled duty receipts consistent with
+HMRC receipts. Set equal to c(1,1,1,1) for no upshifting. Vectors calculated by the `CalcDutyUpshift` function.}
 }
 \value{
 A data table of economic outcomes. In addition to identifier variables
