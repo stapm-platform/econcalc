@@ -51,6 +51,11 @@ EconCalc_read <- function(root = NULL,
                                         "units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
                                         "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits", "units_on_rtds",
                                         "units_FM_cigs", "units_RYO_tob"))
+    setDT(data)
+
+  } else {
+
+    setDT(data)
   }
 
   # convert tobacco units from daily to weekly
@@ -61,7 +66,6 @@ EconCalc_read <- function(root = NULL,
   # the number of consumers per subgroup.
 
   cat("\t\tCollapsing consumption data to subgroups\n")
-
   quantity_data <- data[,
                         list(units_off_beer    = mean(units_off_beer, na.rm = T),   n_cons_off_beer    = sum(units_off_beer/units_off_beer, na.rm = TRUE),
                              units_off_cider   = mean(units_off_cider, na.rm = T),  n_cons_off_cider   = sum(units_off_cider/units_off_cider, na.rm = TRUE),
