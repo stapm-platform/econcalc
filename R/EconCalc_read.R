@@ -51,13 +51,6 @@ EconCalc_read <- function(root = NULL,
                                         "units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
                                         "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits", "units_on_rtds",
                                         "units_FM_cigs", "units_RYO_tob"))
-  } else {
-
-  data <- data[,c("ran_id", "year", "age", "ageband", "sex", "income5cat", "imd_quintile",
-                  "smoker_cat", "drinker_cat",
-                  "units_off_beer", "units_off_cider", "units_off_wine", "units_off_spirits", "units_off_rtds",
-                  "units_on_beer", "units_on_cider", "units_on_wine", "units_on_spirits", "units_on_rtds",
-                  "units_FM_cigs", "units_RYO_tob")]
   }
 
   # convert tobacco units from daily to weekly
