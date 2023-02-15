@@ -64,7 +64,7 @@ CalcDutyUpshift <- function(econ_calc_read_data,
   ##############################
   ##### HMRC Duties ############
 
-  ref_year <- 2017
+  #ref_year <- 2017
 
   hmrc_duty_data <- econcalc::hmrc_duty_receipts[year == ref_year,]
 
