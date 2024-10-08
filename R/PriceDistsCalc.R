@@ -8,6 +8,7 @@
 #' @param iter Integer - the index of the simulation iteration being read.
 #' @param label Character - the label used to identify the set of model runs.
 #' @param label2 Character - the label used to identify the specific scenario associated with each version of the treatment arm.
+#' @param type Character - one of c("observed","reference")
 #' @param strat_vars Character vector - the variables by which to stratify the price distributions. Can be any of
 #' c("ageband", "sex", "income5cat", "drinker_cat", "smoker_cat"). Default is NULL (no stratification, population distributions).
 #' @param n_tob_prods Integer - set level of tobacco product stratification. Select 1 (default)
@@ -16,7 +17,8 @@
 #' Select 1 (default) for all alcohol, 2 for all alcohol by on/off trade, 5 for all beer, cider, wine, spirits, and rtds,
 #' or 10 for all products split by on/off-trade.
 #' @param control_only Logical - calculate control arm price distributions only. Default = FALSE
-#' @param smooth Logical - smooth distributions by collapsing to 1p price bands. Default = TRUE
+#' @param smooth Logical - smooth distributions by collapsing to 1p price bands. Default = FALSE
+#'
 #'
 #' @importFrom data.table :=
 #'
@@ -58,11 +60,12 @@ PriceDistsCalc <- function(root = NULL,
                            iter = NULL,
                            label = NULL,
                            label2 = NULL,
+                           type = "observed",
                            strat_vars = NULL,
                            n_tob_prods = 1,
                            n_alc_prods = 1,
                            control_only = FALSE,
-                           smooth = TRUE) {
+                           smooth = FALSE) {
 
   cat(crayon::magenta("\tGenerating Price Distributions\n"))
 
@@ -111,12 +114,20 @@ PriceDistsCalc <- function(root = NULL,
 
   #### read in price distribution data
 
-  price_dists_control <- fread(paste0(root, "price_dists_control_", label, iter, ".txt"), showProgress = FALSE)
+  if (type == "observed"){
+    t <- "obs_"
+  } else if (type == "reference") {
+    t <- "ref_"
+  }
+
+
+  price_dists_control <- fread(paste0(root, t, "price_dists_control_", label, iter, ".txt"), showProgress = FALSE)
+
   price_dists_control[ , arm := "control"]
 
   if (control_only == FALSE) {
 
-    price_dists_treatment <- fread(paste0(root, "price_dists_treatment_", label, label2, iter, ".txt"), showProgress = FALSE)
+    price_dists_treatment <- fread(paste0(root, t, "price_dists_treatment_", label, label2, iter, ".txt"), showProgress = FALSE)
     price_dists_treatment[ , arm := "treatment"]
 
     price_dists <- rbindlist(list(price_dists_control, price_dists_treatment), use.names = T)

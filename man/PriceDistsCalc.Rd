@@ -9,11 +9,12 @@ PriceDistsCalc(
   iter = NULL,
   label = NULL,
   label2 = NULL,
+  type = "observed",
   strat_vars = NULL,
   n_tob_prods = 1,
   n_alc_prods = 1,
   control_only = FALSE,
-  smooth = TRUE
+  smooth = FALSE
 )
 }
 \arguments{
@@ -24,6 +25,8 @@ PriceDistsCalc(
 \item{label}{Character - the label used to identify the set of model runs.}
 
 \item{label2}{Character - the label used to identify the specific scenario associated with each version of the treatment arm.}
+
+\item{type}{Character - one of c("observed","reference")}
 
 \item{strat_vars}{Character vector - the variables by which to stratify the price distributions. Can be any of
 c("ageband", "sex", "income5cat", "drinker_cat", "smoker_cat"). Default is NULL (no stratification, population distributions).}
@@ -37,7 +40,7 @@ or 10 for all products split by on/off-trade.}
 
 \item{control_only}{Logical - calculate control arm price distributions only. Default = FALSE}
 
-\item{smooth}{Logical - smooth distributions by collapsing to 1p price bands. Default = TRUE}
+\item{smooth}{Logical - smooth distributions by collapsing to 1p price bands. Default = FALSE}
 }
 \value{
 A data table of price distributions by year, arm, product, and population subgroup:
