@@ -81,6 +81,10 @@ CalcDutyUpshift <- function(econ_calc_read_data,
   } else if (country == "Scotland"){
 
     hmrc[, duty_hmrc := total_duty * scotland]
+
+  } else if (country == "Wales"){
+
+    hmrc[, duty_hmrc := total_duty * wales]
   }
 
   hmrc <- hmrc[, c("prod","duty_hmrc")]
