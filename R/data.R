@@ -11,8 +11,7 @@
 
 #' HMRC duty receipts for tobacco and alcohol
 #'
-#' Time series of duty receipts to HMRC from alcohol and tobacco products and proportionate splits of the duty receipts
-#' across the four UK nations.
+#' Time series of duty receipts to HMRC from alcohol and tobacco products up to 2023.
 #'
 #' @docType data
 #'

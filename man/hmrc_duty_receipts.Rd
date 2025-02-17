@@ -19,7 +19,6 @@ A data table.
 hmrc_duty_receipts
 }
 \description{
-Time series of duty receipts to HMRC from alcohol and tobacco products and proportionate splits of the duty receipts
-across the four UK nations.
+Time series of duty receipts to HMRC from alcohol and tobacco products up to 2023.
 }
 \keyword{datasets}
