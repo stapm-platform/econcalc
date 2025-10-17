@@ -19,6 +19,6 @@ A data table.
 hmrc_duty_receipts
 }
 \description{
-Time series of duty receipts to HMRC from alcohol and tobacco products up to 2023.
+Time series of duty receipts to HMRC from alcohol and tobacco products up to 2024. Produced from the Alcohol Bulletin data.
 }
 \keyword{datasets}
