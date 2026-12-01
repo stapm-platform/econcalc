@@ -49,7 +49,6 @@ Imports:
     crayon,
     writexl,
     Rfast,
-    dvmisc,
     fastmatch,
     magrittr,
     openxlsx
